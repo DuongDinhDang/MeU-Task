@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Quản lý Loại Sản Phẩm</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <div class="container">
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <h2>🛍️ QLSP</h2>
+                <a class="active" href="index.html">📁 Loại sản phẩm</a>
+                <a href="products.html">📦 Sản phẩm</a>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="content">
+                <h1>Quản lý Loại Sản Phẩm</h1>
+
+                <div class="card">
+                    <h3 id="formTitle">Thêm loại sản phẩm mới</h3>
+                    <div class="form">
+                        <div class="form-group">
+                            <label for="name">Tên loại sản phẩm <span class="required">*</span></label>
+                            <input type="text" id="name" placeholder="Nhập tên loại sản phẩm" />
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Mô tả</label>
+                            <textarea id="description" rows="3" placeholder="Nhập mô tả loại sản phẩm"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="isActive" checked />
+                                Kích hoạt
+                            </label>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn-primary" onclick="saveCategory()">💾 Lưu</button>
+                            <button class="btn-secondary" onclick="cancelEdit()" id="cancelBtn" style="display: none">
+                                ✖ Hủy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Danh sách loại sản phẩm</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th width="60">ID</th>
+                                <th width="200">Tên loại sản phẩm</th>
+                                <th>Mô tả</th>
+                                <th width="120">Ngày tạo</th>
+                                <th width="100">Trạng thái</th>
+                                <th width="180">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryTable"></tbody>
+                    </table>
+
+                    <div class="pagination">
+                        <button class="btn-secondary" onclick="prevPage()">◀ Trước</button>
+                        <span id="pageInfo" class="page-info"></span>
+                        <button class="btn-secondary" onclick="nextPage()">Sau ▶</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="js/categories.js"></script>
+    </body>
+</html>

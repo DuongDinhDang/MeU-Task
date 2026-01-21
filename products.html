@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Sản phẩm</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <div class="container">
+            <!-- MENU -->
+            <div class="sidebar">
+                <h2>QLSP</h2>
+                <a href="index.html">📁 Loại sản phẩm</a>
+                <a class="active" href="products.html">📦 Sản phẩm</a>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="content">
+                <h1>Quản lý Sản Phẩm</h1>
+
+                <div class="card">
+                    <h3 id="formTitle">Thêm sản phẩm mới</h3>
+                    <div class="form">
+                        <input type="text" id="name" placeholder="Nhập tên sản phẩm" />
+                        <input type="number" id="price" placeholder="Nhập giá" min="0" />
+                        <input type="number" id="quantity" placeholder="Nhập số lượng" min="0" />
+                        <select id="categorySelect">
+                            <option value="">-- Chọn loại sản phẩm --</option>
+                        </select>
+                        <button class="btn-primary" onclick="saveProduct()">💾 Lưu</button>
+                        <button class="btn-secondary" onclick="cancelEdit()" id="cancelBtn" style="display: none">
+                            ✖ Hủy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Danh sách sản phẩm</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th width="60">ID</th>
+                                <th>Tên sản phẩm</th>
+                                <th width="120">Giá (VNĐ)</th>
+                                <th width="100">Số lượng</th>
+                                <th width="150">Loại</th>
+                                <th width="180">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTable"></tbody>
+                    </table>
+
+                    <div class="pagination">
+                        <button class="btn-secondary" onclick="prevPage()">◀ Trước</button>
+                        <span id="pageInfo" class="page-info"></span>
+                        <button class="btn-secondary" onclick="nextPage()">Sau ▶</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="js/products.js"></script>
+    </body>
+</html>
